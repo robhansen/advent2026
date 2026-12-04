@@ -9,8 +9,7 @@ if len(sys.argv) != 2:
 trees = []
 with open(sys.argv[1]) as file:
     for line in file:
-        tree_row = [1 if x == '#' else 0 for x in line.strip()]
-        trees.append(tree_row)
+        trees.append([1 if x == '#' else 0 for x in line.strip()])
 
 squares = 0
 rotated_squares = 0
