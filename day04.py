@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 
 import sys
-import math
 import copy
 
 def get_min_instruction_length(barcode):

@@ -13,14 +13,6 @@ with open(sys.argv[1]) as file:
         trees.append(tree_row)
 
 squares = 0
-for window in range(1, min(len(trees), len(trees[0]))):
-    for y in range(len(trees) - window):
-        for x in range(len(trees[0]) - window):
-            if (trees[y][x]+trees[y+window][x]+trees[y][x+window]+trees[y+window][x+window]==4):
-                squares += 1
-
-print("Total non-rotated squares in the forest:", squares)
-
 rotated_squares = 0
 for window in range(1, min(len(trees), len(trees[0]))):
     for y in range(len(trees) - window):
@@ -28,5 +20,8 @@ for window in range(1, min(len(trees), len(trees[0]))):
             for rotation_offset in range(window):
                 if (trees[y][x+rotation_offset]+trees[y+window-rotation_offset][x]+trees[y+rotation_offset][x+window]+trees[y+window][x+window-rotation_offset]==4):
                     rotated_squares += 1
+                    if rotation_offset == 0:
+                        squares += 1
 
+print("Total non-rotated squares in the forest:", squares)
 print("Total rotated squares in the forest:", rotated_squares)
