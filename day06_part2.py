@@ -83,3 +83,4 @@ for corner_id, corner_connections in ids.items():
             if match:
                 coords_of_2026 = find_by_id(grid, 2026)
                 print("Coordinates of 2026 in grid: {},{}".format(coords_of_2026[0]-coordinate_offset[0], coords_of_2026[1]-coordinate_offset[1]))
+                sys.exit(0)
