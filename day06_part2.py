@@ -13,7 +13,6 @@ POSITIONS = {
     2: (29,59),
     3: (56,35)
 }
-FIND_ID = 2026
 
 def find_by_id(grid, id):
     for y in range(len(grid)):
