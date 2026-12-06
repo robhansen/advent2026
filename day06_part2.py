@@ -55,7 +55,7 @@ for corner_id, corner_connections in ids.items():
                     if y > 0:
                         connected_to.append(grid[y-1][x])
 
-                    if y==0 and (x==0 or x==1):
+                    if y==0 and (x==0 or x==1): # skip the first two elements as they are already set
                         continue
 
                     for id, connections in ids.items():

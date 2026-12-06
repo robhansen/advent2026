@@ -38,7 +38,7 @@ for y in range(grid_dim):
         
         if len(connected_to) == 0: # find a starting corner
             for id, connected in ids.items():
-                if len(connected) == 2: # is a corner
+                if len(connected) == 2:
                     grid[y].append(id)
                     added.add(id)
                     break
