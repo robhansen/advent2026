@@ -46,6 +46,7 @@ for corner_id, corner_connections in ids.items():
             grid[0].append(corner_id)
             grid[0].append(second_id)
 
+            # build the grid
             for y in range(grid_dim):
                 for x in range(grid_dim):
                     connected_to = []
@@ -71,11 +72,8 @@ for corner_id, corner_connections in ids.items():
             # check this orientation against the known positions
             match = True
             coords_of_1 = find_by_id(grid, 1)
-            #print("Coordinates of 1 in grid: {}".format(coords_of_1))
             coordinate_offset = (coords_of_1[0] - POSITIONS[1][0], coords_of_1[1] - POSITIONS[1][1])
-            #print("Coordinate offset: {}".format(coordinate_offset))
             for pos_id, (pos_x, pos_y) in POSITIONS.items():
-                #print("Check at position ({}, {}):".format(pos_y+coordinate_offset[1], pos_x+coordinate_offset[0]))
                 check_x = pos_x + coordinate_offset[0]
                 check_y = pos_y + coordinate_offset[1]
                 if check_x < 0 or check_x >= grid_dim or check_y < 0 or check_y >= grid_dim:
